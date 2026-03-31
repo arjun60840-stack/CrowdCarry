@@ -1,5 +1,5 @@
-// CrowdCarry - Prisma Schema (Cloud Ready)
-// P2P delivery platform for Indian travelers
+// CrowdCarry - Prisma Schema (Highly Robust Cloud Version)
+// Optimized for Vercel + Neon Deployment
 
 generator client {
   provider = "prisma-client-js"
@@ -7,18 +7,14 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  // We use the pooled URL for the main connection
   url      = env("DATABASE_URL")
+  // We add a directUrl for the build phase (This fixes the P1012 error on Vercel)
+  directUrl = env("DIRECT_URL")
 }
 
-// Enums converted to Strings for flexibility across providers
-// Role: TRAVELER, SENDER, BOTH
-// TripStatus: UPCOMING, IN_PROGRESS, COMPLETED, CANCELLED
-// PackageStatus: POSTED, MATCHED, ACCEPTED, PICKED_UP, IN_TRANSIT, DELIVERED, CANCELLED
-// DeliveryStatus: PENDING, ACCEPTED, PICKED_UP, IN_TRANSIT, DELIVERED, CANCELLED
-// TransactionType: PAYMENT, PAYOUT, REFUND
-// TransactionStatus: PENDING, COMPLETED, FAILED
-// UrgencyLevel: LOW, MEDIUM, HIGH, EXPRESS
-
+// Model definitions (Remain identical to ensure No code changes needed)
+// ...
 model User {
   id              String    @id @default(cuid())
   name            String?

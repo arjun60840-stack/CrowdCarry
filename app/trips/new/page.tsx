@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { 
   Train, MapPin, Calendar, Clock, Weight, 
-  IndianRupee, ArrowRight, CheckCircle, Info 
+  IndianRupee, ArrowRight, CheckCircle, Info,
+  Plus
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -17,6 +19,7 @@ export default function NewTripPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [weight, setWeight] = useState(5);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,7 +84,12 @@ export default function NewTripPage() {
                     <MapPin className="h-4 w-4 text-teal-600" />
                     From City
                   </label>
-                  <select className="flex h-11 w-full rounded-xl border border-gray-300 bg-white/50 px-4 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800/50">
+                  <select
+                    name="from"
+                    required
+                    className="flex h-11 w-full rounded-xl border border-gray-300 bg-white/50 px-4 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800/50"
+                  >
+                    <option value="">Select city</option>
                     {CITIES.map(city => <option key={city} value={city}>{city}</option>)}
                   </select>
                 </div>
@@ -90,7 +98,11 @@ export default function NewTripPage() {
                     <MapPin className="h-4 w-4 text-orange-500" />
                     To City
                   </label>
-                  <select className="flex h-11 w-full rounded-xl border border-gray-300 bg-white/50 px-4 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800/50">
+                  <select
+                    name="to"
+                    required
+                    className="flex h-11 w-full rounded-xl border border-gray-300 bg-white/50 px-4 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800/50"
+                  >
                     <option value="">Select city</option>
                     {CITIES.map(city => <option key={city} value={city}>{city}</option>)}
                   </select>
@@ -103,21 +115,36 @@ export default function NewTripPage() {
                     <Calendar className="h-4 w-4 text-teal-600" />
                     Departure Date
                   </label>
-                  <Input type="date" required />
+                  <Input type="date" name="date" required />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium flex items-center gap-2">
                     <Clock className="h-4 w-4 text-teal-600" />
                     Departure Time
                   </label>
-                  <Input type="time" required />
+                  <Input type="time" name="time" required />
                 </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Transport Mode</label>
+                <select
+                  name="transport"
+                  required
+                  className="flex h-11 w-full rounded-xl border border-gray-300 bg-white/50 px-4 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800/50"
+                >
+                  <option value="">Select transport</option>
+                  <option value="train">Train</option>
+                  <option value="bus">Bus</option>
+                  <option value="car">Car / Cab</option>
+                  <option value="flight">Flight</option>
+                </select>
               </div>
 
               <div className="pt-4 border-t border-gray-100 dark:border-gray-800">
                 <CardTitle className="text-xl flex items-center gap-2 mb-1">
                   <Weight className="h-5 w-5 text-teal-600" />
-                  Capacity & Pricing
+                  Capacity &amp; Pricing
                 </CardTitle>
                 <CardDescription className="mb-4">How much can you carry and at what price?</CardDescription>
                 
@@ -128,8 +155,16 @@ export default function NewTripPage() {
                       <Badge variant="secondary">Max 20kg</Badge>
                     </div>
                     <div className="flex items-center gap-4">
-                      <input type="range" min="1" max="20" className="flex-1 accent-teal-600" />
-                      <span className="font-bold text-lg w-12 text-center">5kg</span>
+                      <input
+                        type="range"
+                        min="1"
+                        max="20"
+                        value={weight}
+                        onChange={(e) => setWeight(Number(e.target.value))}
+                        className="flex-1 accent-teal-600"
+                        name="weight"
+                      />
+                      <span className="font-bold text-lg w-14 text-center text-teal-700 dark:text-teal-400">{weight}kg</span>
                     </div>
                   </div>
                   <div className="space-y-2">
@@ -137,7 +172,7 @@ export default function NewTripPage() {
                       <IndianRupee className="h-4 w-4 text-green-600" />
                       Price per kg (₹)
                     </label>
-                    <Input type="number" placeholder="e.g. 150" min="50" required />
+                    <Input type="number" name="pricePerKg" placeholder="e.g. 150" min="50" required />
                   </div>
                 </div>
               </div>
@@ -145,8 +180,9 @@ export default function NewTripPage() {
               <div className="space-y-2">
                 <label className="text-sm font-medium">Additional Note (Optional)</label>
                 <textarea 
+                  name="note"
                   placeholder="e.g. Traveling via Shatabdi, can carry fragile items carefully."
-                  className="flex min-h-[100px] w-full rounded-xl border border-gray-300 bg-white/50 px-4 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800/50"
+                  className="flex min-h-[100px] w-full rounded-xl border border-gray-300 bg-white/50 px-4 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none dark:border-gray-600 dark:bg-gray-800/50 resize-none"
                 />
               </div>
 
@@ -157,7 +193,7 @@ export default function NewTripPage() {
                 </p>
               </div>
 
-              <Button type="submit" disabled={loading} className="w-full h-12 text-lg gap-2">
+              <Button type="submit" disabled={loading} className="w-full h-12 text-lg gap-2" id="post-trip-submit-btn">
                 {loading ? "Posting..." : "Post Trip to Marketplace"}
                 <ArrowRight className="h-5 w-5" />
               </Button>
@@ -168,7 +204,3 @@ export default function NewTripPage() {
     </div>
   );
 }
-
-// Needed for the back link
-import Link from "next/link";
-import { Plus } from "lucide-react";

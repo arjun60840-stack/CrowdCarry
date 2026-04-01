@@ -15,6 +15,7 @@ import {
   Home,
   Map,
   Wallet,
+  HelpCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
@@ -27,6 +28,7 @@ const navLinks = [
   { href: "/packages", label: "Packages", icon: Package },
   { href: "/earnings", label: "Earnings", icon: Wallet },
   { href: "/profile", label: "Profile", icon: User },
+  { href: "/help", label: "Help", icon: HelpCircle },
 ];
 
 export function Navbar() {
